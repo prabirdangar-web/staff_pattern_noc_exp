@@ -243,7 +243,7 @@ tr:hover{background:#f1f4f8;}
   <!-- VIEW: MANAGE STAFF -->
   <div id="manageView" class="view-section">
     <div class="help-banner no-print">
-      Use <strong>Fill Post</strong> to appoint a new staff member against a vacant sanctioned post[cite: 1]. Use <strong>Retired / Transferred / Resigned / Terminated / Other</strong> to vacate a filled post — the post automatically becomes VACANT with the reason recorded, and stays part of the 52 sanctioned posts[cite: 1].
+      Use <strong>Edit</strong> on a vacant post to change its subject, medium, designation or vacancy remarks. Use <strong>Fill Post</strong> to appoint a new staff member against a vacant sanctioned post[cite: 1]. Use <strong>Retired / Transferred / Resigned / Terminated / Other</strong> to vacate a filled post — the post automatically becomes VACANT with the reason recorded, and stays part of the 52 sanctioned posts[cite: 1].
     </div>
     <div class="controls-card no-print">
       <div class="control-group">
@@ -633,7 +633,7 @@ return [
 /* ============================= STATE / PERSISTENCE (Firestore cloud sync) ============================= */
 const STORAGE_KEY = 'tfhs_staff_posts_v1'; // kept only as an offline fallback cache
 let staffData = [];
-let editingId = null, vacatingId = null, fillingId = null, compactEditingId = null;
+let editingId = null, vacatingId = null, fillingId = null, compactEditingId = null, vacEditingId = null;
 let isAdmin = false;
 
 /* ---- Admin login/logout (Firebase Authentication) ---- */
@@ -642,7 +642,7 @@ auth.onAuthStateChanged((user)=>{
   document.body.classList.toggle('is-admin', isAdmin);
   document.getElementById('authLoggedOut').style.display = isAdmin ? 'none' : '';
   document.getElementById('authLoggedIn').style.display = isAdmin ? '' : 'none';
-  if(!isAdmin){ editingId = vacatingId = fillingId = compactEditingId = null; } // exit any open edit forms on logout
+  if(!isAdmin){ editingId = vacatingId = fillingId = compactEditingId = vacEditingId = null; } // exit any open edit forms on logout
   if(staffData.length) renderAll();
 });
 function adminLogin(){
@@ -1046,6 +1046,7 @@ function renderManageTable(){
     if(p.id===editingId){ tbody.appendChild(buildEditRow(p)); return; }
     if(p.id===vacatingId){ tbody.appendChild(buildVacateRow(p)); return; }
     if(p.id===fillingId){ tbody.appendChild(buildFillRow(p)); return; }
+    if(p.id===vacEditingId){ tbody.appendChild(buildVacEditRow(p)); return; }
 
     const tr = document.createElement('tr');
     const statusBadge = p.status==='Filled' ? `<span class="badge badge-filled">FILLED</span>` : `<span class="badge badge-vacant">VACANT</span>`;
@@ -1056,7 +1057,8 @@ function renderManageTable(){
       actionBtns = `<button class="btn btn-small" onclick="startEdit(${p.id})">Edit</button>
                     <button class="btn btn-small btn-warn" onclick="startVacate(${p.id})">Vacate</button>`;
     } else {
-      actionBtns = `<button class="btn btn-small btn-fill" onclick="startFill(${p.id})">Fill Post</button>`;
+      actionBtns = `<button class="btn btn-small" onclick="startVacEdit(${p.id})">Edit</button>
+                    <button class="btn btn-small btn-fill" onclick="startFill(${p.id})">Fill Post</button>`;
     }
     tr.innerHTML = `
       <td>${p.sno}</td><td><span class="badge badge-subgroup">${SECTION_META[p.sec].label}</span></td><td>${statusBadge}</td>
@@ -1102,7 +1104,7 @@ function buildEditRow(p){
   </td>`;
   return tr;
 }
-function startEdit(id){ if(!isAdmin) return; vacatingId=null; fillingId=null; editingId=id; renderManageTable(); }
+function startEdit(id){ if(!isAdmin) return; vacatingId=null; fillingId=null; vacEditingId=null; editingId=id; renderManageTable(); }
 function saveEdit(id){
   if(!isAdmin) return;
   const p = staffData.find(x=>x.id===id);
@@ -1152,7 +1154,7 @@ function buildVacateRow(p){
   </td>`;
   return tr;
 }
-function startVacate(id){ if(!isAdmin) return; editingId=null; fillingId=null; vacatingId=id; renderManageTable(); }
+function startVacate(id){ if(!isAdmin) return; editingId=null; fillingId=null; vacEditingId=null; vacatingId=id; renderManageTable(); }
 function confirmVacate(id){
   if(!isAdmin) return;
   const p = staffData.find(x=>x.id===id);
@@ -1203,7 +1205,7 @@ function buildFillRow(p){
   </td>`;
   return tr;
 }
-function startFill(id){ if(!isAdmin) return; editingId=null; vacatingId=null; fillingId=id; renderManageTable(); }
+function startFill(id){ if(!isAdmin) return; editingId=null; vacatingId=null; vacEditingId=null; fillingId=id; renderManageTable(); }
 function confirmFill(id){
   if(!isAdmin) return;
   const p = staffData.find(x=>x.id===id);
@@ -1227,7 +1229,45 @@ function confirmFill(id){
   fillingId = null;
   saveData(); renderAll();
 }
-function cancelInline(){ editingId=null; vacatingId=null; fillingId=null; renderManageTable(); }
+
+/* ---- Edit a VACANT post (subject, medium, designation, vacancy remark) ---- */
+function esc(v){ return String(v==null?'':v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function buildVacEditRow(p){
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td colspan="9">
+    <div class="inline-form">
+      <strong>Edit Vacant Post — S.No ${p.sno}, ${SECTION_META[p.sec].label}</strong>
+      <div class="grid">
+        ${fieldRow('Designation','vef_desig',esc(p.desig||SECTION_META[p.sec].designation))}
+        ${fieldRow('Subject (Post of)','vef_subj',esc(p.subj))}
+        ${fieldRow('Medium','vef_medium',esc(p.medium))}
+        ${fieldRow('Qualification Required','vef_qual',esc(p.qual))}
+        <div style="grid-column:1/-1;"><label style="display:block;font-size:11px;margin-bottom:3px;">Vacancy Remarks (cause &amp; date of vacancy)</label>
+          <input type="text" id="vef_remarks" value="${esc(p.remarks)}" placeholder="e.g. Retirement of ABC on 31.01.2025 / New Post"></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-fill" onclick="saveVacEdit(${p.id})">Save Changes</button>
+        <button class="btn btn-cancel" onclick="cancelInline()">Cancel</button>
+      </div>
+    </div>
+  </td>`;
+  return tr;
+}
+function startVacEdit(id){ if(!isAdmin) return; editingId=null; vacatingId=null; fillingId=null; vacEditingId=id; renderManageTable(); }
+function saveVacEdit(id){
+  if(!isAdmin) return;
+  const p = staffData.find(x=>x.id===id);
+  if(!p || p.status!=='Vacant') return;
+  p.desig = document.getElementById('vef_desig').value.trim();
+  p.subj = document.getElementById('vef_subj').value.trim();
+  p.medium = document.getElementById('vef_medium').value.trim();
+  p.qual = document.getElementById('vef_qual').value.trim();
+  p.remarks = document.getElementById('vef_remarks').value.trim();
+  vacEditingId = null;
+  saveData(); renderAll();
+}
+
+function cancelInline(){ editingId=null; vacatingId=null; fillingId=null; vacEditingId=null; renderManageTable(); }
 
 /* ============================= DATABASE VIEW ============================= */
 function renderTable(data){
