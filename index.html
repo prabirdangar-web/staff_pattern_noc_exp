@@ -59,12 +59,14 @@ tr:hover{background:#f1f4f8;}
 .document-box{background:#fff;padding:25px 35px;border:8px solid var(--primary-color);border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.1);max-width:800px;margin:0 auto;position:relative;}
 
 /* Official School Pad Letterhead Styling */
-.doc-header{text-align:center;border-bottom:3px double var(--primary-color);padding-bottom:10px;margin-bottom:16px;}
-.doc-header h2{margin:0 0 2px;color:var(--primary-color);font-size:24px;letter-spacing:1px;font-family:'Georgia',serif;text-transform:uppercase;font-weight:800;}
-.doc-header .estd-tag{font-size:13px;font-weight:700;color:#b45309;margin-left:6px;}
-.doc-header .sub-title{margin:2px 0;font-size:12px;color:#1e293b;font-weight:700;letter-spacing:.3px;}
-.doc-header .contact-bar{margin:2px 0;font-size:11.5px;color:#334155;font-weight:600;}
-.doc-header .codes-bar{margin:5px auto 0;font-size:10.5px;color:#1e293b;background:#f1f5f9;padding:3px 10px;border-radius:20px;display:inline-block;border:1px solid #cbd5e1;font-weight:600;}
+.doc-header,.vac-lh{container-type:inline-size;text-align:center;border-bottom:3px double var(--primary-color);padding:0 0 8px;margin-bottom:14px;font-family:Arial,Helvetica,sans-serif;}
+/* Letterhead lines are sized in % of the header width (cqw) and never wrap, so they always span the page exactly - on screen and on A4 print. White background + dark text = prints well in colour and black & white. */
+.lh-n{margin:0 0 2px;font-family:'Georgia','Times New Roman',serif;font-weight:800;text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;line-height:1.2;color:var(--primary-color);font-size:30px;font-size:min(4.2cqw,34px);}
+.lh-e{margin:0;white-space:nowrap;font-weight:700;color:#222;font-size:14px;font-size:min(2.1cqw,16px);line-height:1.3;}
+.lh-a{margin:1px 0;white-space:nowrap;font-weight:700;color:#111;font-size:14px;font-size:min(2.0cqw,16px);line-height:1.3;}
+.lh-c{margin:1px 0;white-space:nowrap;font-weight:700;color:#111;font-size:15px;font-size:min(2.35cqw,17.5px);line-height:1.3;}
+.lh-k{margin:1px 0;white-space:nowrap;font-weight:700;color:#333;font-size:13px;font-size:min(2.1cqw,15.5px);line-height:1.3;}
+.vac-lh{border-bottom-color:#000;} .vac-lh .lh-n,.vac-lh .lh-e,.vac-lh .lh-a,.vac-lh .lh-c,.vac-lh .lh-k{color:#000;}
 
 .doc-body{font-size:13.5px;line-height:1.6;color:#333;margin-bottom:15px;}
 .synopsis-box{background:#f8fafc;border:1px solid #cbd5e1;padding:10px 12px;border-radius:6px;margin:10px 0;font-size:12.5px;}
@@ -125,9 +127,6 @@ tr:hover{background:#f1f4f8;}
 .vac-fillb{font-weight:800;font-size:15px;text-transform:uppercase;}
 .vac-tbl td.sub{padding-left:22px;}
 .vac-sign{display:flex;justify-content:space-between;margin-top:34px;font-weight:700;}
-.vac-lh{text-align:center;border-bottom:3px double #000;padding-bottom:6px;margin-bottom:12px;}
-.vac-lh h2{margin:0;font-size:20px;letter-spacing:.5px;}
-.vac-lh p{margin:2px 0;font-size:11.5px;}
 .vac-encl{margin:4px 0 0 0;padding-left:20px;font-size:11.5px;}
 .vac-encl li{margin:1px 0;}
 .vac-card{margin-bottom:10px;}
@@ -333,10 +332,12 @@ tr:hover{background:#f1f4f8;}
     </div>
     <div id="printableCert" class="document-box printable-area">
       <div class="doc-header">
-        <h2>TALDANGRA FULMATI HIGH SCHOOL (H.S.) <span class="estd-tag">(Estd.-1956)</span></h2>
-        <p class="sub-title">P.O. & BLOCK – TALDANGRA, SUB-DIV – KHATRA, DIST – BANKURA, WEST BENGAL, PIN – 722152</p>
-        <p class="contact-bar">☎️ Landline: 03243-265114 | 📞 9434654678 / 9933035811 (H.M.) | 📧 highschooltaldangrafulmati@gmail.com</p>
-        <div class="codes-bar">OSMS: 2007277 | DISE: 19132104401 | Index: U1-083 | HS Code: 114071</div>
+        <h2 class="lh-n">TALDANGRA FULMATI HIGH SCHOOL (H.S.)</h2>
+        <div class="lh-e">(Estd.-1956)</div>
+        <div class="lh-a">P.O. &amp; BLOCK &ndash; TALDANGRA &nbsp;|&nbsp; SUB-DIV &ndash; KHATRA &nbsp;|&nbsp; DIST &ndash; BANKURA &nbsp;|&nbsp; WEST BENGAL &ndash; 722152</div>
+        <div class="lh-c">Landline: 03243-265114 &nbsp;|&nbsp; Mobile: 9434654678 / 9933035811 (H.M.)</div>
+        <div class="lh-c">E-mail: highschooltaldangrafulmati@gmail.com</div>
+        <div class="lh-k">OSMS: 2007277 &nbsp;|&nbsp; DISE: 19132104401 &nbsp;|&nbsp; Index: U1-083 &nbsp;|&nbsp; HS Code: 114071</div>
       </div>
       <div class="doc-body" id="certBodyContent"><p style="text-align:center;color:#775;"><i>Please select a staff member from the dropdown above to generate the certificate and service synopsis.</i></p></div>
       <div class="doc-footer">
@@ -388,10 +389,12 @@ tr:hover{background:#f1f4f8;}
 
     <div id="printableNoc" class="document-box printable-area" style="margin-top:20px;">
       <div class="doc-header">
-        <h2>TALDANGRA FULMATI HIGH SCHOOL (H.S.) <span class="estd-tag">(Estd.-1956)</span></h2>
-        <p class="sub-title">P.O. & BLOCK – TALDANGRA, SUB-DIV – KHATRA, DIST – BANKURA, WEST BENGAL, PIN – 722152</p>
-        <p class="contact-bar">☎️ Landline: 03243-265114 | 📞 9434654678 / 9933035811 (H.M.) | 📧 highschooltaldangrafulmati@gmail.com</p>
-        <div class="codes-bar">OSMS: 2007277 | DISE: 19132104401 | Index: U1-083 | HS Code: 114071</div>
+        <h2 class="lh-n">TALDANGRA FULMATI HIGH SCHOOL (H.S.)</h2>
+        <div class="lh-e">(Estd.-1956)</div>
+        <div class="lh-a">P.O. &amp; BLOCK &ndash; TALDANGRA &nbsp;|&nbsp; SUB-DIV &ndash; KHATRA &nbsp;|&nbsp; DIST &ndash; BANKURA &nbsp;|&nbsp; WEST BENGAL &ndash; 722152</div>
+        <div class="lh-c">Landline: 03243-265114 &nbsp;|&nbsp; Mobile: 9434654678 / 9933035811 (H.M.)</div>
+        <div class="lh-c">E-mail: highschooltaldangrafulmati@gmail.com</div>
+        <div class="lh-k">OSMS: 2007277 &nbsp;|&nbsp; DISE: 19132104401 &nbsp;|&nbsp; Index: U1-083 &nbsp;|&nbsp; HS Code: 114071</div>
       </div>
       <div class="doc-body">
         <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
@@ -450,10 +453,12 @@ tr:hover{background:#f1f4f8;}
     </div>
     <div class="document-box printable-area" style="max-width:950px;">
       <div class="doc-header">
-        <h2>TALDANGRA FULMATI HIGH SCHOOL (H.S.) <span class="estd-tag">(Estd.-1956)</span></h2>
-        <p class="sub-title">P.O. & BLOCK – TALDANGRA, SUB-DIV – KHATRA, DIST – BANKURA, WEST BENGAL, PIN – 722152</p>
-        <p class="contact-bar">☎️ Landline: 03243-265114 | 📞 9434654678 / 9933035811 (H.M.) | 📧 highschooltaldangrafulmati@gmail.com</p>
-        <div class="codes-bar">OSMS: 2007277 | DISE: 19132104401 | Index: U1-083 | HS Code: 114071</div>
+        <h2 class="lh-n">TALDANGRA FULMATI HIGH SCHOOL (H.S.)</h2>
+        <div class="lh-e">(Estd.-1956)</div>
+        <div class="lh-a">P.O. &amp; BLOCK &ndash; TALDANGRA &nbsp;|&nbsp; SUB-DIV &ndash; KHATRA &nbsp;|&nbsp; DIST &ndash; BANKURA &nbsp;|&nbsp; WEST BENGAL &ndash; 722152</div>
+        <div class="lh-c">Landline: 03243-265114 &nbsp;|&nbsp; Mobile: 9434654678 / 9933035811 (H.M.)</div>
+        <div class="lh-c">E-mail: highschooltaldangrafulmati@gmail.com</div>
+        <div class="lh-k">OSMS: 2007277 &nbsp;|&nbsp; DISE: 19132104401 &nbsp;|&nbsp; Index: U1-083 &nbsp;|&nbsp; HS Code: 114071</div>
       </div>
       <div id="hoiDocContent"></div>
     </div>
@@ -1826,10 +1831,11 @@ function vacLetter(cat,list){
               :'Submission of Vacancy Format (Non-Teaching) for the vacant post'+(many?'s':'')+' of '+list.map(vacPostLabel).join('; ');
   const encl=vacEnclosures(cat,list);
   return `<div class="vac-page">
-    <div class="vac-lh"><h2>${vesc(s.name)} <span style="font-size:12px;">(Estd.-1956)</span></h2>
-      <p><b>P.O. &amp; BLOCK – ${vesc((s.po||'').toUpperCase())}, SUB-DIV – ${vesc((s.subdiv||'').toUpperCase())}, DIST – BANKURA, WEST BENGAL, PIN – ${vesc(s.pin)}</b></p>
-      <p>Landline: 03243-265114 | Mobile: ${vesc(s.mobile)} (H.M.) | Email: highschooltaldangrafulmati@gmail.com</p>
-      <p style="font-size:10.5px;">OSMS: 2007277 | DISE: 19132104401 | Index: U1-083 | HS Code: 114071</p></div>
+    <div class="vac-lh"><h2 class="lh-n">${vesc(s.name)}</h2><div class="lh-e">(Estd.-1956)</div>
+      <div class="lh-a">P.O. &amp; BLOCK – ${vesc((s.po||'').toUpperCase())} &nbsp;|&nbsp; SUB-DIV – ${vesc((s.subdiv||'').toUpperCase())} &nbsp;|&nbsp; DIST – BANKURA &nbsp;|&nbsp; WEST BENGAL – ${vesc(s.pin)}</div>
+      <div class="lh-c">Landline: 03243-265114 &nbsp;|&nbsp; Mobile: ${vesc(s.mobile)} (H.M.)</div>
+      <div class="lh-c">E-mail: highschooltaldangrafulmati@gmail.com</div>
+      <div class="lh-k">OSMS: 2007277 &nbsp;|&nbsp; DISE: 19132104401 &nbsp;|&nbsp; Index: U1-083 &nbsp;|&nbsp; HS Code: 114071</div></div>
     <div style="display:flex;justify-content:space-between;"><span><b>Memo No.:</b> ${vesc(memo)}</span><span><b>Date:</b> ${vesc(date)}</span></div>
     <p style="margin:10px 0 2px;">To<br>The District Inspector of Schools (SE),<br>Bankura.</p>
     <p style="margin:10px 0;"><b>Sub:</b> ${vesc(subj)}.</p>
@@ -1890,10 +1896,11 @@ function vacNonTeachingStmt(list){
 function vacHead(){ const h=staffData.find(x=>x.sec==='HM'&&x.status==='Filled'); return h?h.name:''; }
 function vacLH(){
   const s=vacSchool;
-  return `<div class="vac-lh"><h2>${vesc(s.name)} <span style="font-size:12px;">(Estd.-1956)</span></h2>
-      <p><b>P.O. &amp; BLOCK – ${vesc((s.po||'').toUpperCase())}, SUB-DIV – ${vesc((s.subdiv||'').toUpperCase())}, DIST – BANKURA, WEST BENGAL, PIN – ${vesc(s.pin)}</b></p>
-      <p>Landline: 03243-265114 | Mobile: ${vesc(s.mobile)} (H.M.) | Email: highschooltaldangrafulmati@gmail.com</p>
-      <p style="font-size:10.5px;">OSMS: 2007277 | DISE: 19132104401 | Index: U1-083 | HS Code: 114071</p></div>`;
+  return `<div class="vac-lh"><h2 class="lh-n">${vesc(s.name)}</h2><div class="lh-e">(Estd.-1956)</div>
+      <div class="lh-a">P.O. &amp; BLOCK – ${vesc((s.po||'').toUpperCase())} &nbsp;|&nbsp; SUB-DIV – ${vesc((s.subdiv||'').toUpperCase())} &nbsp;|&nbsp; DIST – BANKURA &nbsp;|&nbsp; WEST BENGAL – ${vesc(s.pin)}</div>
+      <div class="lh-c">Landline: 03243-265114 &nbsp;|&nbsp; Mobile: ${vesc(s.mobile)} (H.M.)</div>
+      <div class="lh-c">E-mail: highschooltaldangrafulmati@gmail.com</div>
+      <div class="lh-k">OSMS: 2007277 &nbsp;|&nbsp; DISE: 19132104401 &nbsp;|&nbsp; Index: U1-083 &nbsp;|&nbsp; HS Code: 114071</div></div>`;
 }
 function vacPostsPhrase(list){ return list.map(p=>vacPostLabel(p)).join('; '); }
 function vacDeclaration(list){
@@ -1941,6 +1948,23 @@ function renderVacDoc(){
   }
   target.innerHTML=h;
 }
+
+/* Letterhead safety net: if a font substitution makes a line wider than the page, shrink that line only (as % of header width, so print stays proportional). */
+function fitLetterheads(){
+  document.querySelectorAll('.doc-header,.vac-lh').forEach(function(h){
+    var cs=getComputedStyle(h), cw=h.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    if(cw<=0) return;
+    h.querySelectorAll('.lh-n,.lh-e,.lh-a,.lh-c,.lh-k').forEach(function(d){
+      d.style.fontSize=''; var r=d.scrollWidth;
+      if(r>cw+0.5){ var fs=parseFloat(getComputedStyle(d).fontSize); d.style.fontSize=(fs/cw*100*(cw/r)*0.985).toFixed(3)+'cqw'; }
+    });
+  });
+}
+window.addEventListener('load',function(){ setTimeout(fitLetterheads,100); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitLetterheads); });
+window.addEventListener('beforeprint',fitLetterheads);
+window.addEventListener('resize',fitLetterheads);
+(function(){ var sv=window.switchView; if(typeof sv==='function') window.switchView=function(){ var r=sv.apply(this,arguments); setTimeout(fitLetterheads,60); return r; };
+  var pv=document.getElementById('printableVac'); if(pv&&window.MutationObserver) new MutationObserver(function(){ fitLetterheads(); }).observe(pv,{childList:true}); })();
 </script>
 
 </body>
